@@ -5,9 +5,9 @@ description: Cómo instalar Coral en tu Mac y abrirla la primera vez.
 
 ## Descargar
 
-Coral se distribuye como una imagen de disco `Coral-0.0.1.dmg`.
+Coral se distribuye como una imagen de disco, por ejemplo `Coral-0.1.0.dmg`.
 
-Descárgala desde las [versiones de Coral en GitHub](https://github.com/handark/coral/releases): elige la más reciente y baja el `.dmg`.
+Descarga el `.dmg` de la [última versión de Coral en GitHub](https://github.com/handark/coral/releases/latest).
 
 También puedes construirla desde el [código](https://github.com/handark/coral) con `script/bundle`, que deja `Coral.app` y el `.dmg` en `target/release/`.
 
@@ -23,6 +23,8 @@ Esta versión de Coral todavía no está notarizada por Apple, así que macOS te
 2. Ve a **Ajustes del Sistema → Privacidad y seguridad**.
 3. Baja hasta el mensaje sobre Coral y pulsa **Abrir igualmente**.
 4. Confirma con tu contraseña o Touch ID.
+
+En macOS 13 y 14 también puedes hacer clic derecho sobre Coral en Aplicaciones, elegir **Abrir** y confirmar.
 
 Solo hace falta la primera vez. Después Coral abre como cualquier otra app.
 

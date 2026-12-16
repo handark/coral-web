@@ -37,7 +37,7 @@ En el Llavero de macOS, con una entrada por proveedor, o en su variable de entor
 
 ## ¿Coral es de código abierto?
 
-Sí. Es software libre bajo GPL-3.0-only y el código está en [GitHub](https://github.com/handark/coral). Las versiones modificadas deben mantener la atribución en la interfaz y usar su propio nombre e identidad; lo explica la [licencia](/docs/licencia/).
+Sí. Es software libre bajo GPL-3.0-only y el código está en [GitHub](https://github.com/handark/coral). Las versiones modificadas deben conservar la atribución en «Acerca de Coral» y usar su propio nombre, icono e identificador; lo explica la [licencia](/docs/licencia/).
 
 ## ¿Toca mi .zshrc?
 
