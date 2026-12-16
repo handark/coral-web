@@ -1,0 +1,19 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default><slot /></Default>
+<p class="coral-credit">
+	© 2026 Coral, creada por <a href="https://www.joseorozco.co/">Jose Orozco Mejia</a> · Software libre bajo <a href="/docs/licencia/">GPL-3.0-only</a>
+</p>
+
+<style>
+	.coral-credit {
+		margin-top: 2rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--sl-color-hairline);
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.coral-credit a { color: var(--sl-color-text-accent); }
+</style>

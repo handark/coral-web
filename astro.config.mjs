@@ -19,6 +19,7 @@ export default defineConfig({
 				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://coralterm.app/share.jpg' } },
 				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
 			],
+			components: { Footer: './src/components/DocsFooter.astro' },
 			customCss: ['./src/styles/docs.css'],
 			lastUpdated: false,
 			sidebar: [
