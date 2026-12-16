@@ -1,0 +1,22 @@
+/* Starlight con los colores de Coral (Coral Dark y Coral Light) */
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap');
+:root {
+	--sl-font: "Funnel Sans", system-ui, sans-serif;
+	--sl-font-mono: "DM Mono", ui-monospace, Menlo, monospace;
+}
+/* Coral Dark: solo en el modo oscuro, para no pisar el claro */
+:root[data-theme='dark'] {
+	--sl-color-accent-low: #3a2520;
+	--sl-color-accent: #ff9985;
+	--sl-color-accent-high: #ffd3c9;
+	--sl-color-black: #16171b;
+	--sl-color-gray-6: #232429;
+	--sl-color-gray-5: #38393f;
+}
+:root[data-theme='light'] {
+	--sl-color-accent-low: #fbe0da;
+	--sl-color-accent: #bf3f2b;
+	--sl-color-accent-high: #6e2016;
+}
+h1, h2, h3, .site-title { font-family: "Funnel Display", system-ui, sans-serif; letter-spacing: -0.02em; }
+kbd { font-family: var(--sl-font-mono); font-size: 0.85em; padding: 0.1em 0.4em; border: 1px solid var(--sl-color-gray-5); border-radius: 4px; background: var(--sl-color-gray-6); }

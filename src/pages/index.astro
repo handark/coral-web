@@ -1,0 +1,623 @@
+---
+// Landing de Coral. HTML plano con el kit de tasteskill (public/assets), sin componentes:
+// todos los <script> y <style> llevan is:inline para que Astro los deje tal cual.
+---
+<!doctype html>
+<html lang="es" data-type="software" data-radius="soft" data-ground="sage" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coral: la terminal de tu Mac, repensada</title>
+<meta name="description" content="Coral es una terminal para macOS con bloques por comando, autocompletado, SSH sin instalar nada y arranque en 0,36 s. La IA es opcional: Claude, OpenAI, Gemini u Ollama en tu Mac, con tu propia clave.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coral: la terminal de tu Mac, repensada">
+<meta property="og:description" content="Bloques por comando, autocompletado y SSH sin instalar nada. IA opcional con el proveedor que elijas.">
+<meta property="og:url" content="https://coralterm.app/">
+<meta property="og:image" content="https://coralterm.app/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#16171b">
+<link rel="canonical" href="https://coralterm.app/">
+<link rel="sitemap" href="/sitemap-index.xml">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style is:inline>:root { --p-bg:#16171b; --p-surface:#232429; --p-ink:#ececee; --p-muted:#a6a7ae; --p-accent:#ff9985; --p-accent-ink:#16171b; --p-action:#ff9985; --p-action-ink:#16171b; --p-inv-bg:#ececee; --p-inv-surface:#dbdbdd; --p-inv-ink:#16171b; --p-inv-muted:#5e5f63; --p-inv-accent:#16171b; --p-inv-accent-ink:#ececee; --p-inv-action:#16171b; --p-inv-action-ink:#ececee; --font-display:"Funnel Display",system-ui,sans-serif; --font-text:"Funnel Sans",system-ui,sans-serif; --font-mono:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; --display-weight:400; --display-tracking:-0.03em; --display-tracking-xl:-0.04em; --ly-scale:0.98; }</style>
+<script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script is:inline src="/assets/backgrounds/backgrounds.js"></script>
+<script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="/assets/moments/liquid-type/moment.js">
+<!-- CSS de página: solo dentro de los visuales (la ventana de Coral dibujada en HTML) y un --p-h por grupo de tarjetas -->
+<style is:inline>
+  /* La ventana de Coral, con los colores reales de Coral Dark (crates/coral_theme) */
+  .cw { --c-bg:#16171b; --c-surface:#232429; --c-raised:#303138; --c-line:#38393f; --c-ink:#f4f4f6; --c-ink2:#d1d2d7; --c-mut:#b8b9c2;
+        --c-acc:#ff9985; --c-ok:#409b83; --c-ok2:#79ddbc; --c-warn:#f3ca78; --c-err:#ff6b6b; --c-blue:#7fb2ff; --c-mag:#d7a0f0; --c-cyan:#6fd6dc;
+        background: var(--c-bg); color: var(--c-ink2); border: 1px solid var(--c-line); border-radius: 12px; overflow: hidden;
+        font: 13px/1.55 var(--font-mono); box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); text-align: left; }
+  .cw * { box-sizing: border-box; }
+  .cw kbd { font: 500 11px/1 var(--font-mono); color: var(--c-mut); background: var(--c-raised); border: 1px solid var(--c-line); border-radius: 4px; padding: 3px 5px; }
+  .cw__bar { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px; background: var(--c-surface); border-bottom: 1px solid var(--c-line); color: var(--c-mut); font-size: 12px; white-space: nowrap; }
+  .cw__dots { display: inline-flex; gap: 7px; margin-right: 8px; } .cw__dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--c-raised); }
+  .cw__dots i:nth-child(1) { background:#ff6b6b; } .cw__dots i:nth-child(2) { background:#f3ca78; } .cw__dots i:nth-child(3) { background:#409b83; }
+  .cw__chip { color: var(--c-ok2); border: 1px solid var(--c-line); border-radius: 99px; padding: 1px 8px; }
+  .cw__sp { flex: 1; }
+  .cw__body { display: grid; grid-template-columns: 210px minmax(0,1fr); }
+  .cw__side { background: var(--c-surface); border-right: 1px solid var(--c-line); padding: 12px 10px; display: grid; align-content: start; gap: 6px; font-family: var(--font-text); }
+  .cw__label { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 4px; color: var(--c-mut); font-size: 12px; }
+  .cw__tab { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 6px; padding: 8px 10px; border-radius: 8px; border: 1px solid transparent; }
+  .cw__tab b { color: var(--c-ink); font-weight: 500; font-size: 13px; } .cw__tab span { grid-column: 1; color: var(--c-mut); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cw__tab kbd { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+  .cw__tab.is-on { background: var(--c-raised); border-color: var(--c-line); box-shadow: inset 2px 0 0 var(--c-acc); }
+  .cw__new { margin: 4px; color: var(--c-mut); font-size: 12.5px; }
+  .cw__main { padding: 14px 18px 18px; display: grid; align-content: start; gap: 12px; min-width: 0; }
+  .cw__status { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; border-top: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-mut); font-size: 11.5px; white-space: nowrap; overflow: hidden; }
+  .cb { position: relative; padding: 2px 0 2px 14px; }
+  .cb::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--c-ok); }
+  .cb--err::before { background: var(--c-err); }
+  .cb__cmd { margin: 0; color: var(--c-ink); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+  .cb__cmd .p { color: var(--c-acc); margin-right: 8px; }
+  .cb__out { margin: 4px 0 0; color: var(--c-mut); white-space: pre; overflow: hidden; font: inherit; }
+  .cb__meta { position: absolute; right: 0; top: 2px; color: var(--c-mut); font-size: 11.5px; }
+  .cb__meta.ok { color: var(--c-ok2); }
+  .cb__err { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; padding: 8px 10px; border: 1px solid #5a3236; background: #2a1d20; border-radius: 8px; color: var(--c-err); font-size: 12px; }
+  .cb__err span { color: var(--c-ink2); border-left: 1px solid var(--c-line); padding-left: 12px; }
+  .c-g { color: var(--c-ok2); } .c-r { color: var(--c-err); } .c-y { color: var(--c-warn); } .c-b { color: var(--c-blue); } .c-m { color: var(--c-mag); } .c-c { color: var(--c-cyan); } .c-a { color: var(--c-acc); } .c-mut { color: var(--c-mut); }
+  .c-bad { color: var(--c-err); text-decoration: underline wavy var(--c-err); text-underline-offset: 3px; }
+  .ghost { color: #6b6c75; }
+  .caret { display: inline-block; width: 8px; height: 1.15em; vertical-align: -3px; background: var(--c-acc); margin-left: 1px; }
+  .cw__prompt { margin: 0; color: var(--c-ink); white-space: pre; }
+  .cw__prompt .p { color: var(--c-acc); margin-right: 8px; }
+  .cw__ai { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--c-line); border-radius: 8px; background: var(--c-surface); }
+  .cw__ai-head { display: flex; align-items: center; gap: 8px; color: var(--c-mut); font: 12px/1.3 var(--font-text); }
+  .cw__ai-head img { width: 14px; height: 14px; object-fit: contain; }
+  .cw__ai-head img[data-icon="ollama"] { filter: invert(1); }
+  .cw__ai-cmd { color: var(--c-ink); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+  .cw__foot { color: var(--c-mut); font: 11.5px/1.4 var(--font-text); }
+  .cw__menu { display: grid; width: min(320px, 100%); margin: -4px 0 0 92px; border: 1px solid var(--c-line); border-radius: 8px; background: var(--c-surface); padding: 4px; }
+  .cw__menu div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 8px; border-radius: 5px; color: var(--c-ink2); }
+  .cw__menu div.is-on { background: var(--c-raised); color: var(--c-ink); }
+  .cw__menu small { color: var(--c-mut); font: 11px var(--font-text); }
+  .cw__rs { display: grid; gap: 2px; border: 1px solid var(--c-line); border-radius: 10px; background: var(--c-surface); padding: 10px; }
+  .cw__rs-top { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 8px; border-bottom: 1px solid var(--c-line); margin-bottom: 4px; }
+  .cw__seg { display: inline-flex; border: 1px solid var(--c-line); border-radius: 6px; font: 11.5px var(--font-text); overflow: hidden; }
+  .cw__seg span { padding: 3px 8px; color: var(--c-mut); } .cw__seg span.is-on { background: var(--c-raised); color: var(--c-ink); }
+  .cw__rs-row { display: grid; grid-template-columns: 18px minmax(0,1fr) auto; gap: 8px; padding: 5px 6px; border-radius: 6px; white-space: nowrap; }
+  .cw__rs-row.is-on { background: var(--c-raised); }
+  .cw__rs-row span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; color: var(--c-ink); }
+  .cw__rs-row small { color: var(--c-mut); font: 11px var(--font-text); }
+  .cw__rs-foot { padding: 8px 6px 0; margin-top: 4px; border-top: 1px solid var(--c-line); color: var(--c-mut); font: 11px var(--font-text); }
+  .cw--bare .cw__main { padding: 18px 20px; }
+
+  /* Hero: la ventana sobre el fondo de grano */
+  .hero--centred .hero__window > .ly-piece.cw { max-height: none; }
+  .hero__window .cw { width: min(940px, calc(100% - 48px)); }
+  .hero__window .cw__main { min-height: 420px; }
+  .hero__window [data-ly-steps] { display: grid; gap: 12px; }
+
+  /* app-frame (sections-library.md): la receta entera, con los colores de Coral */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); margin-top: var(--s-7); background: #16171b; border: 1px solid #38393f; border-radius: 14px; box-shadow: 0 40px 90px -40px rgba(0,0,0,.8); overflow: hidden; }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid #38393f; }
+  .app > .app__pane > .cw { border: 0; border-radius: 0; box-shadow: none; height: 100%; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, #16171b); pointer-events: none; }
+  .app .app__pane--list .cw { background: #232429; }
+  .app .app__pane--list .cw__side { border-right: 0; padding: 14px 12px; }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid #38393f; }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+    .cb__meta { display: none; }
+  }
+
+  /* capítulos: cada paso con su ventana pequeña (en reposo, por debajo de 1024, la sección ocupa dos pantallas) */
+  @media (min-width: 640px) and (max-width: 1023px) { main > #editor[data-moment]:not(.is-live) { min-height: 200svh; } }
+  @media (max-width: 639px) { main > #editor[data-moment]:not(.is-live) { min-height: 200lvh; } }
+  .mo-pc__visual--lit .cw { width: 100%; }
+  .mo-pc__visual .cw { display: grid; grid-template-rows: auto minmax(0,1fr); }
+  .mo-pc__visual .cw__main { align-content: center; padding: 24px; font-size: 14px; }
+
+  /* tarjetas de funciones */
+  #funciones .panel { --p-h: 300px; }
+  #funciones .panel .cw { overflow: visible; position: absolute; left: 24px; right: -1px; top: 32px; bottom: -1px; border-radius: 10px 0 0 0; font-size: 12px; }
+  #funciones .panes { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 100%; }
+  #funciones .panes > div { padding: 12px 14px; border-right: 1px solid #38393f; border-bottom: 1px solid #38393f; overflow: hidden; }
+  #funciones .panes > div:first-child { grid-row: span 2; box-shadow: inset 0 0 0 1px #ff9985; }
+  #funciones .htop { display: grid; gap: 3px; }
+  #funciones .htop .bar { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 8px; align-items: center; }
+  #funciones .htop .bar i { display: block; height: 8px; border-radius: 2px; background: linear-gradient(90deg, #79ddbc var(--v), #303138 var(--v)); }
+  #funciones .htop .row { display: grid; grid-template-columns: 52px 60px 46px 1fr; gap: 8px; white-space: nowrap; }
+  #funciones .htop .row.is-on { background: #303138; outline: 1px solid #ff9985; border-radius: 3px; }
+  #funciones .toml { margin: 0; white-space: pre; font: inherit; color: #d1d2d7; }
+  @media (max-width: 639px) { #funciones .panel { --p-h: 150px; } #funciones .panel .cw { left: 16px; top: 20px; } #funciones .panes pre { display: none; } #funciones .htop { font-size: 11px; } #funciones .htop .row { grid-template-columns: 40px 40px 36px 1fr; } }
+
+  /* los tres datos bajo la frase de #gratis */
+  .free-facts { margin-top: auto; }
+  .free-facts dd { margin: var(--s-2) 0 0; }
+  .faq-icon { width: 72px; height: 72px; }
+  /* el nombre grande del cierre: la letra Funnel Display necesita algo más de alto de línea */
+  .close__word { line-height: 1.02; }
+  /* las ventanas dibujadas recortan en su marco, no en su propia caja */
+  .app .cw, .hero__window .cw { overflow: visible; }
+  /* por debajo de 1024 la ventana pierde la barra lateral y las líneas largas se parten */
+  @media (max-width: 1023px) {
+    .cw__body { grid-template-columns: minmax(0,1fr); }
+    .cw__body > .cw__side { display: none; }
+    .cw .cb__cmd, .cw .cb__out, .cw .cw__prompt, .cw .cw__ai-cmd { white-space: pre-wrap; word-break: break-word; }
+    .cw .cw__bar { overflow: hidden; }
+    .cw__menu { margin-left: 0; }
+    .app.ui { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border: 0; }
+    #ia .frame .cw, #temas .frame .cw { left: 24px; right: 24px; width: auto; }
+    #gratis .wrap { justify-content: center; }
+    #gratis .free-facts { margin-top: var(--s-7); }
+    #gratis .free-facts > div { grid-column: 1 / -1; }
+    #gratis .mo-lt__type { font-size: clamp(52px, 13vw, 150px); }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #funciones .grid > .card { grid-column: span 6; }
+    #funciones .panel { --p-h: 380px; }
+    #editor[data-moment]:not(.is-live) .mo-pc__step { grid-template-columns: minmax(0,1fr); }
+    #editor[data-moment]:not(.is-live) .mo-pc__step .mo-pc__visual { grid-column: 1; grid-row: auto; aspect-ratio: auto; height: 26svh; }
+  }
+  @media (max-width: 639px) {
+    #editor[data-moment]:not(.is-live) .mo-pc__visual { aspect-ratio: auto; height: 25svh; }
+    #temas .frame { aspect-ratio: 2 / 1; }
+    .faq__item.wide-only { display: none; }
+  }
+  /* IA */
+  #ia .frame .cw { position: absolute; left: 56px; top: 56px; width: 640px; bottom: -1px; border-radius: 12px 0 0 0; }
+  #ia .frame { aspect-ratio: auto; min-height: 420px; }
+  @media (max-width: 1023px) { #ia .grid.fill { grid-template-rows: auto minmax(420px, 1fr); } }
+  #ia .facts { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+  #ia .facts li { display: flex; gap: 10px; align-items: baseline; }
+  #ia .facts li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+  .coral-logo { display: inline-flex; align-items: center; gap: 10px; }
+  .coral-logo img { width: 28px; height: 28px; border-radius: 7px; }
+  #ia .brand { display: inline-flex; align-items: center; gap: 10px; }
+  #ia .brand img { width: 28px; height: 28px; }
+  @media (max-width: 1023px) { #ia .frame .cw { left: 24px; right: 24px; top: 24px; width: auto; } }
+
+  /* temas: cada pantalla con los colores de su tema */
+  #temas .frame .cw { position: absolute; left: 56px; top: 56px; width: 620px; bottom: -1px; border-radius: 12px 0 0 0; }
+  #temas .cw--light { --c-bg:#f6f6f8; --c-surface:#ffffff; --c-raised:#ececf0; --c-line:#dcdce2; --c-ink:#17181c; --c-ink2:#34353c; --c-mut:#5c5e69; --c-acc:#bf3f2b; --c-ok:#2a8a6e; --c-ok2:#1b7a52; --c-warn:#845d00; --c-err:#c22b36; --c-blue:#2a60c4; --c-cyan:#0f7286; box-shadow: 0 30px 80px -40px rgba(0,0,0,.35); }
+  #temas .cw--hc { --c-bg:#0b0b0d; --c-surface:#141418; --c-raised:#24252b; --c-line:#5a5b63; --c-ink:#ffffff; --c-ink2:#f4f4f6; --c-mut:#d6d7dd; --c-acc:#ffb3a3; --c-ok:#79ddbc; --c-ok2:#8ef0cf; --c-err:#ff8f8f; --c-blue:#a8ccff; }
+  #temas .cw--light .cb__err { background: #fbe9ea; border-color: #f0c4c7; }
+  @media (max-width: 1023px) { #temas .frame .cw { left: 24px; right: 24px; top: 24px; width: auto; } }
+</style>
+</head>
+<body>
+<!-- tipo: software (site-kind software)
+     reparto: hero centred, nav nav-centre, close close-word, footer footer-columns, ritmo dark-band (temas), botones solid, marca wordmark
+     paleta: los colores de la propia app (Coral Dark, start.mjs brand), fondo iluminado sage, tipografía funnel, radio soft
+     efecto: grain-gradient en el marco del hero; momentos: pinned-chapters (#editor) y liquid-type (#gratis) -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo coral-logo" href="#top"><img src="/favicon.svg" alt="" width="28" height="28">Coral</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#bloques">Funciones <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">En la terminal</p>
+              <a href="#bloques">Bloques<span>Cada comando con su salida</span></a>
+              <a href="#editor">Editor<span>Sugerencias, Tab y Ctrl+R</span></a>
+              <a href="#funciones">SSH y paneles<span>Lo mismo en tu servidor</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">A tu manera</p>
+              <a href="#ia">IA a tu elección<span>Claude, OpenAI, Gemini u Ollama</span></a>
+              <a href="#temas">Temas<span>Claro, oscuro o el tuyo</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#ia">IA</a></div>
+      <div class="nav__item"><a class="nav__link" href="#temas">Temas</a></div>
+      <div class="nav__item"><a class="nav__link" href="/docs/">Documentación</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://github.com/handark/coral/releases">Descargar Coral</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="/docs/instalacion/"><span>v0.0.1</span><span class="muted">Apple Silicon</span></a>
+        <h1 id="hero-h">La terminal de tu Mac, repensada</h1>
+        <p class="hero__lead">Cada comando en su bloque, autocompletado mientras escribes y SSH sin instalar nada en el servidor. Abre en 0,36 s. La IA es opcional y la eliges tú: Claude, OpenAI, Gemini u Ollama en tu propio Mac.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/handark/coral/releases">Descargar Coral<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/docs/">Leer la documentación</a></div>
+      </div>
+      <div class="hero__window" data-fx="grain-gradient" data-fx-seed="11" role="img" aria-label="Coral convierte la petición busca los .log de más de 10 MB en un comando find y muestra su resultado en un bloque">
+        <div class="ly-piece ui ui-coral cw" aria-hidden="true">
+          <div class="cw__bar"><span class="cw__dots"><i></i><i></i><i></i></span><span>~/proyectos/tienda</span><span class="cw__chip">main</span><span class="cw__sp"></span><span>zsh</span></div>
+          <div class="cw__body">
+            <div class="cw__side">
+              <p class="cw__label">Pestañas <kbd>⌘T</kbd></p>
+              <div class="cw__tab is-on"><b>Terminal</b><span>main · ~/proyectos/tienda</span><kbd>⌘1</kbd></div>
+              <div class="cw__tab"><b>api</b><span>npm run dev</span><kbd>⌘2</kbd></div>
+              <div class="cw__tab"><b>servidor</b><span>ssh deploy@prod</span><kbd>⌘3</kbd></div>
+            </div>
+            <div class="cw__main">
+              <div data-ly-steps="1100">
+                <p class="cw__prompt"><span class="p">❯</span><span class="c-mut"># busca los .log de más de 10 MB</span></p>
+                <div class="cw__ai" data-step>
+                  <div class="cw__ai-head"><img src="/assets/icons/claude.svg" data-icon="claude" alt="">Claude Haiku 5.5 · ↩ ejecutar · esc descartar</div>
+                  <div class="cw__ai-cmd">find . -name <span class="c-y">"*.log"</span> <span class="c-b">-size</span> +10M <span class="c-b">-exec</span> du -h {"{}"} +</div>
+                </div>
+                <div class="cb" data-step><p class="cb__cmd"><span class="p">❯</span>find . -name <span class="c-y">"*.log"</span> -size +10M -exec du -h {"{}"} +</p><pre class="cb__out"> 48M  ./logs/api.log
+ 22M  ./logs/worker.log
+ 11M  ./tmp/debug.log</pre><span class="cb__meta ok">✓ 0,2 s</span></div>
+                <p class="cw__foot" data-step>Claude Haiku 5.5 · enviado: tu petición y la carpeta · 0 secretos ocultos · 0,001 $</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="bloques" aria-labelledby="bloques-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="bloques-h">La terminal que separa cada comando</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="t-lead muted">Coral separa la salida de cada comando con su código, su duración y su hora. Salta entre bloques con ⌘↑, copia solo la salida con ⇧⌘C o repite el que falló.</p>
+          <a class="link" href="/docs/bloques/">Ver cómo funcionan los bloques</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Ventana de Coral con nueve pestañas a la izquierda y, a la derecha, un bloque de cargo build correcto y un bloque de cargo test que falló con código 101">
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-coral cw" aria-hidden="true">
+            <div class="cw__side">
+              <p class="cw__label">Pestañas <kbd>⌘T</kbd></p>
+              <div class="cw__tab is-on"><b>tests</b><span>cargo test · ~/proyectos/motor</span><kbd>⌘1</kbd></div>
+              <div class="cw__tab"><b>api</b><span>npm run dev · ~/proyectos/tienda</span><kbd>⌘2</kbd></div>
+              <div class="cw__tab"><b>web</b><span>astro dev · ~/proyectos/web</span><kbd>⌘3</kbd></div>
+              <div class="cw__tab"><b>servidor</b><span>ssh deploy@prod</span><kbd>⌘4</kbd></div>
+              <div class="cw__tab"><b>logs</b><span>tail -f /var/log/nginx</span><kbd>⌘5</kbd></div>
+              <div class="cw__tab"><b>base de datos</b><span>psql tienda</span><kbd>⌘6</kbd></div>
+              <div class="cw__tab"><b>notas</b><span>vim notas.md</span><kbd>⌘7</kbd></div>
+              <div class="cw__tab"><b>htop</b><span>htop · 14 procesos</span><kbd>⌘8</kbd></div>
+              <div class="cw__tab"><b>Terminal</b><span>main · ~/dotfiles</span><kbd>⌘9</kbd></div>
+              <p class="cw__new">+ Nueva pestaña</p>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="ui ui-coral cw" aria-hidden="true">
+            <div class="cw__bar"><span>~/proyectos/motor</span><span class="cw__chip">fix/parser</span><span class="cw__sp"></span><span>zsh</span></div>
+            <div class="cw__main">
+              <div class="cb"><p class="cb__cmd"><span class="p">❯</span>cargo build --release</p><pre class="cb__out"><span class="c-g">   Compiling</span> motor v0.3.1 (~/proyectos/motor)
+<span class="c-g">    Finished</span> release [optimized] target(s) in 38.2s</pre><span class="cb__meta ok">✓ 38 s</span></div>
+              <div class="cb cb--err"><p class="cb__cmd"><span class="p">❯</span>cargo test</p><pre class="cb__out">running 42 tests
+test lexer::lee_variables ... <span class="c-g">ok</span>
+test lexer::lee_comillas ... <span class="c-g">ok</span>
+test parser::cierra_comillas ... <span class="c-r">FAILED</span>
+test parser::redirecciones ... <span class="c-g">ok</span>
+
+failures:
+    parser::cierra_comillas
+  left: "echo hola"   right: "echo \"hola"
+
+test result: <span class="c-r">FAILED</span>. 41 passed; 1 failed</pre>
+                <div class="cb__err">✕ código 101 · 4,2 s · 13:06:47<span>Copiar comando</span><span>Copiar salida</span><span>Repetir</span></div>
+              </div>
+              <p class="cw__prompt"><span class="p">❯</span>cargo test<span class="ghost"> parser</span><span class="caret"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="editor" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="editor-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="editor-h">Un editor de comandos dentro de la terminal</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Coral sugiere desde tu historial</h3>
+            <p>Coral completa en gris con lo que ya usaste en esta carpeta. Pulsa → y queda escrito.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><div class="ui ui-coral cw" role="img" aria-label="Coral sugiere en gris -d api al escribir docker compose up">
+              <div class="cw__bar"><span class="cw__dots"><i></i><i></i><i></i></span><span>~/proyectos/tienda</span></div>
+              <div class="cw__main"><p class="cw__prompt"><span class="p">❯</span>docker compose up<span class="ghost"> -d api</span><span class="caret"></span></p><p class="cw__foot">→ aceptar · ⌥→ una palabra</p></div>
+            </div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Tab abre un menú en la terminal</h3>
+            <p>Tab ofrece ramas de git, scripts de package.json, objetivos de make, servicios de docker y hosts de SSH.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><div class="ui ui-coral cw" role="img" aria-label="Al pulsar Tab tras git checkout, Coral muestra un menú con tres ramas">
+              <div class="cw__bar"><span class="cw__dots"><i></i><i></i><i></i></span><span>~/proyectos/tienda</span></div>
+              <div class="cw__main"><p class="cw__prompt"><span class="p">❯</span>git checkout <span class="caret"></span></p>
+                <div class="cw__menu"><div class="is-on">main <small>rama</small></div><div>feature/pagos <small>rama</small></div><div>fix/login <small>rama</small></div><div>v0.3.1 <small>etiqueta</small></div></div>
+              </div>
+            </div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Tu historial de Coral con Ctrl+R</h3>
+            <p>Busca entre tus comandos de esta carpeta o de todas, y mira cuáles salieron bien.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><div class="ui ui-coral cw" role="img" aria-label="Panel de historial de Coral buscando git, con el ámbito Esta carpeta y cuatro resultados">
+              <div class="cw__bar"><span class="cw__dots"><i></i><i></i><i></i></span><span>~/proyectos/tienda</span></div>
+              <div class="cw__main"><div class="cw__rs">
+                <div class="cw__rs-top"><span><span class="c-a">^R</span> git<span class="caret"></span></span><span class="cw__seg"><span class="is-on">Esta carpeta</span><span>Todo</span></span></div>
+                <div class="cw__rs-row is-on"><span class="c-g">✓</span><span>git push</span><small>hace 17 h</small></div>
+                <div class="cw__rs-row"><span class="c-g">✓</span><span>git rebase main</span><small>ayer</small></div>
+                <div class="cw__rs-row"><span class="c-r">✕</span><span>git stash pop</span><small>hace 2 días</small></div>
+                <div class="cw__rs-row"><span class="c-g">✓</span><span>git log -20</span><small>hace 3 días</small></div>
+                <div class="cw__rs-foot">94 comandos · ↩ editar · ⌘↩ ejecutar · ⇥ cambiar ámbito · esc cerrar</div>
+              </div></div>
+            </div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Errores en rojo antes de ejecutar</h3>
+            <p>Un comando que no existe o unas comillas sin cerrar salen en rojo antes de pulsar ↩.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><div class="ui ui-coral cw" role="img" aria-label="Coral marca en rojo el comando gti, que no existe, y unas comillas sin cerrar">
+              <div class="cw__bar"><span class="cw__dots"><i></i><i></i><i></i></span><span>~/proyectos/tienda</span></div>
+              <div class="cw__main"><p class="cw__prompt"><span class="p">❯</span><span class="c-bad">gti</span> status</p><p class="cw__prompt"><span class="p">❯</span><span class="c-g">echo</span> <span class="c-bad">"hola mundo</span><span class="caret"></span></p></div>
+            </div></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section g2" id="funciones" aria-labelledby="funciones-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="funciones-h">Lo que esperas de una terminal. <span class="muted">Y en el servidor, igual que en tu Mac.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-6">
+            <h3>Lleva los bloques por SSH</h3>
+            <p>Coral se descomprime en una carpeta temporal del servidor con zsh o bash. No instala nada allí.</p>
+            <div class="panel panel--flush" data-ground="sage"><div class="ui ui-coral cw" role="img" aria-label="Sesión SSH en Coral con un bloque de systemctl status en el servidor prod">
+              <div class="cw__bar"><span>deploy@prod</span><span class="cw__chip">ssh</span></div>
+              <div class="cw__main"><div class="cb"><p class="cb__cmd"><span class="p">❯</span>systemctl status nginx</p><pre class="cb__out"><span class="c-g">●</span> nginx.service - A high performance web server
+   Active: <span class="c-g">active (running)</span> since lun 09:12</pre><span class="cb__meta ok">✓ 0,1 s</span></div><p class="cw__prompt"><span class="p">❯</span>journalctl -u nginx<span class="ghost"> -n 50</span><span class="caret"></span></p></div>
+            </div></div>
+          </article>
+          <article class="card card--row span-6">
+            <h3>Usa el ratón en vim y htop</h3>
+            <p>Los clics y la rueda llegan a vim, htop y less. Con Mayús y clic seleccionas texto como siempre.</p>
+            <div class="panel panel--flush"><div class="ui ui-coral cw" role="img" aria-label="htop dentro de Coral con un proceso seleccionado con el ratón">
+              <div class="cw__bar"><span>htop</span><span class="cw__sp"></span><span>ratón activo</span></div>
+              <div class="cw__main"><div class="htop">
+                <div class="bar"><span>CPU</span><i style="--v:62%"></i></div>
+                <div class="bar"><span>Mem</span><i style="--v:41%"></i></div>
+                <div class="row c-mut"><span>PID</span><span>USUARIO</span><span>CPU%</span><span>COMANDO</span></div>
+                <div class="row"><span>4120</span><span>jose</span><span>38,2</span><span>cargo build</span></div>
+                <div class="row is-on"><span>3981</span><span>jose</span><span>12,7</span><span>node api/server.js</span></div>
+                <div class="row"><span>2210</span><span>jose</span><span>3,1</span><span>postgres</span></div>
+              </div></div>
+            </div></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-6">
+          <h3>Divide la ventana en paneles</h3>
+          <p>⌘D divide a la derecha y ⇧⌘D hacia abajo. La paleta ⇧⌘P encuentra cualquier acción por su nombre.</p>
+          <div class="panel panel--flush"><div class="ui ui-coral cw" role="img" aria-label="Ventana de Coral dividida en tres paneles">
+            <div class="cw__bar"><span>3 paneles</span><span class="cw__sp"></span><kbd>⌘D</kbd><kbd>⇧⌘D</kbd></div>
+            <div class="panes">
+              <div><p class="cw__prompt"><span class="p">❯</span>npm run dev</p><pre class="cb__out"><span class="c-g">➜</span> localhost:4321</pre></div>
+              <div><p class="cw__prompt"><span class="p">❯</span>git status</p><pre class="cb__out"><span class="c-r">M</span> index.astro</pre></div>
+              <div><p class="cw__prompt"><span class="p">❯</span>tail -f api.log</p><pre class="cb__out">GET / <span class="c-g">200</span></pre></div>
+            </div>
+          </div></div>
+        </article>
+        <article class="card card--row span-6">
+          <h3>Ajusta todo en un archivo</h3>
+          <p>⌘, abre config.toml en tu editor. Si un cambio tiene un error, Coral sigue con el último que funcionaba.</p>
+          <div class="panel panel--flush"><div class="ui ui-coral cw" role="img" aria-label="Archivo config.toml de Coral con las secciones font y window">
+            <div class="cw__bar"><span>~/.config/coral/config.toml</span></div>
+            <div class="cw__main"><pre class="toml"><span class="c-m">[font]</span>
+family = <span class="c-y">"Menlo"</span>
+size = <span class="c-c">13</span>
+
+<span class="c-m">[window]</span>
+opacity = <span class="c-c">0.94</span>
+sidebar = <span class="c-c">true</span>
+
+<span class="c-m">[cursor]</span>
+shape = <span class="c-y">"bar"</span></pre></div>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ia" style="--hm: 2" aria-labelledby="ia-h">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5 stack-6">
+          <h2 id="ia-h">La IA de Coral, con el proveedor que elijas</h2>
+          <p class="t-lead">Usa Claude, OpenAI, Gemini o cualquier servidor compatible con tu propia clave, guardada en el Llavero de macOS. O usa Ollama: los modelos corren en tu Mac, gratis y sin que nada salga de él.</p>
+          <ul class="facts">
+            <li>Las claves y contraseñas se ocultan antes de enviar</li>
+            <li>Un límite mensual que tú eliges, 5 $ por defecto</li>
+            <li>Escribe # y lo que quieres hacer: recibes el comando para revisar</li>
+            <li>Carpetas excluidas y un interruptor para apagarla</li>
+          </ul>
+          <a class="link" href="/docs/ia/">Configurar la IA en dos minutos</a>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7">
+          <div class="stage stage--fade-br">
+            <div class="ui ui-coral cw" role="img" aria-label="Coral explica con un modelo local de Ollama por qué falló npm install y propone el comando corregido, sin coste">
+              <div class="cw__bar"><span class="cw__dots"><i></i><i></i><i></i></span><span>~/proyectos/tienda</span><span class="cw__chip">main</span></div>
+              <div class="cw__main">
+                <div class="cb cb--err"><p class="cb__cmd"><span class="p">❯</span>npm install</p><pre class="cb__out"><span class="c-r">npm ERR!</span> code ERESOLVE
+<span class="c-r">npm ERR!</span> peer react@"^18" from react-dom@18.3.1</pre>
+                  <div class="cb__err">✕ código 1 · 2,8 s<span class="c-a">✦ Explicar</span><span>Repetir</span></div></div>
+                <div class="cw__ai">
+                  <div class="cw__ai-head"><img src="/assets/icons/ollama.svg" data-icon="ollama" alt="">Ollama · por qué falló</div>
+                  <div class="c-mut" style="font-family:var(--font-text);white-space:normal">react-dom 18 pide react 18 y el proyecto tiene react 19. Instala la versión de react-dom que lo acepta:</div>
+                  <div class="cw__ai-cmd">npm install react-dom@19</div>
+                </div>
+                <p class="cw__foot">llama3.2 · en tu Mac, nada sale de él · 0,000 $</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gratis" aria-labelledby="gratis-h">
+    <div class="wrap stack-6">
+      <h2 id="gratis-h" class="mo-lt__type" data-moment="liquid-type">Coral es gratis y sin cuenta</h2>
+      <p class="t-lead muted" style="max-width: 46ch">Coral no pide registro ni tarjeta. Si activas la IA, pagas a tu proveedor solo lo que uses, y Coral para en el límite que pongas. Con Ollama, nada.</p>
+      <dl class="grid free-facts">
+        <div class="span-4"><dt class="t-small muted">Precio de Coral</dt><dd class="t-stat">Gratis</dd></div>
+        <div class="span-4"><dt class="t-small muted">Cuentas que crear</dt><dd class="t-stat">Ninguna</dd></div>
+        <div class="span-4"><dt class="t-small muted">Límite de IA por defecto</dt><dd class="t-stat">5 $ al mes</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="temas" aria-labelledby="temas-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <div class="section-head"><h2 id="temas-h">Los temas de Coral cambian al instante. <span class="muted">Ves el cambio antes de elegir.</span></h2></div>
+          <div class="tabs" role="tablist" aria-label="Temas">
+            <button class="tab" role="tab" id="t-1" aria-selected="true" aria-controls="tp-1 ts-1">Coral Dark</button>
+            <button class="tab" role="tab" id="t-2" aria-selected="false" aria-controls="tp-2 ts-2" tabindex="-1">Coral Light</button>
+            <button class="tab" role="tab" id="t-3" aria-selected="false" aria-controls="tp-3 ts-3" tabindex="-1">Contraste alto</button>
+            <button class="tab" role="tab" id="t-4" aria-selected="false" aria-controls="tp-4 ts-4" tabindex="-1">Tus temas</button>
+          </div>
+          <div role="tabpanel" id="tp-1" aria-labelledby="t-1"><p>El tema de serie, con el coral como único acento. Pon uno para el día y otro para la noche y Coral sigue a macOS.</p><a class="link" href="/docs/temas/">Elegir tema</a></div>
+          <div role="tabpanel" id="tp-2" aria-labelledby="t-2" hidden><p>La versión clara, con todos los colores comprobados para leerse bien sobre fondo blanco.</p><a class="link" href="/docs/temas/">Elegir tema</a></div>
+          <div role="tabpanel" id="tp-3" aria-labelledby="t-3" hidden><p>Con «Aumentar contraste» activado en macOS, cada tema pasa a su versión de contraste AAA.</p><a class="link" href="/docs/accesibilidad/">Ver accesibilidad</a></div>
+          <div role="tabpanel" id="tp-4" aria-labelledby="t-4" hidden><p>Coral lee tu carpeta de temas y los de Ghostty y Warp que ya tengas. ⌘⌥T los prueba en vivo.</p><a class="link" href="/docs/temas/">Añadir un tema</a></div>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="stage stage--fade-br">
+            <div id="ts-1" class="ui ui-coral cw" role="img" aria-label="Terminal de Coral con el tema Coral Dark">
+              <div class="cw__bar"><span class="cw__dots"><i></i><i></i><i></i></span><span>~/proyectos/web</span><span class="cw__chip">main</span></div>
+              <div class="cw__main">
+                <div class="cb"><p class="cb__cmd"><span class="p">❯</span>ls --color</p><pre class="cb__out"><span class="c-b">src</span>  <span class="c-b">public</span>  <span class="c-g">deploy.sh</span>  package.json  <span class="c-m">logo.svg</span></pre></div>
+                <div class="cb cb--err"><p class="cb__cmd"><span class="p">❯</span>npm run lint</p><pre class="cb__out"><span class="c-y">warning</span> 'datos' is never used
+<span class="c-r">error</span>   Missing semicolon</pre><div class="cb__err">✕ código 1 · 1,9 s<span>Copiar salida</span></div></div>
+                <p class="cw__prompt"><span class="p">❯</span><span class="caret"></span></p>
+              </div>
+            </div>
+            <div id="ts-2" class="ui ui-coral cw cw--light" role="img" aria-label="Terminal de Coral con el tema Coral Light" hidden>
+              <div class="cw__bar"><span class="cw__dots"><i></i><i></i><i></i></span><span>~/proyectos/web</span><span class="cw__chip">main</span></div>
+              <div class="cw__main">
+                <div class="cb"><p class="cb__cmd"><span class="p">❯</span>ls --color</p><pre class="cb__out"><span class="c-b">src</span>  <span class="c-b">public</span>  <span class="c-g">deploy.sh</span>  package.json  <span class="c-a">logo.svg</span></pre></div>
+                <div class="cb cb--err"><p class="cb__cmd"><span class="p">❯</span>npm run lint</p><pre class="cb__out"><span class="c-y">warning</span> 'datos' is never used
+<span class="c-r">error</span>   Missing semicolon</pre><div class="cb__err">✕ código 1 · 1,9 s<span>Copiar salida</span></div></div>
+                <p class="cw__prompt"><span class="p">❯</span><span class="caret"></span></p>
+              </div>
+            </div>
+            <div id="ts-3" class="ui ui-coral cw cw--hc" role="img" aria-label="Terminal de Coral con el tema de contraste alto" hidden>
+              <div class="cw__bar"><span class="cw__dots"><i></i><i></i><i></i></span><span>~/proyectos/web</span><span class="cw__chip">main</span></div>
+              <div class="cw__main">
+                <div class="cb"><p class="cb__cmd"><span class="p">❯</span>ls --color</p><pre class="cb__out"><span class="c-b">src</span>  <span class="c-b">public</span>  <span class="c-g">deploy.sh</span>  package.json  <span class="c-a">logo.svg</span></pre></div>
+                <div class="cb cb--err"><p class="cb__cmd"><span class="p">❯</span>npm run lint</p><pre class="cb__out"><span class="c-y">warning</span> 'datos' is never used
+<span class="c-r">error</span>   Missing semicolon</pre><div class="cb__err">✕ código 1 · 1,9 s<span>Copiar salida</span></div></div>
+                <p class="cw__prompt"><span class="p">❯</span><span class="caret"></span></p>
+              </div>
+            </div>
+            <div id="ts-4" class="ui ui-coral cw" role="img" aria-label="Selector de temas de Coral con la vista previa en vivo" hidden>
+              <div class="cw__bar"><span class="cw__dots"><i></i><i></i><i></i></span><span>Elegir tema</span><span class="cw__sp"></span><kbd>⌘⌥T</kbd></div>
+              <div class="cw__main"><div class="cw__rs">
+                <div class="cw__rs-top"><span>tema<span class="caret"></span></span><span class="c-mut" style="font-family:var(--font-text);font-size:11.5px">vista previa en vivo</span></div>
+                <div class="cw__rs-row"><span class="c-a">●</span><span>Coral Dark</span><small>de serie</small></div>
+                <div class="cw__rs-row"><span class="c-mut">●</span><span>Coral Light</span><small>de serie</small></div>
+                <div class="cw__rs-row is-on"><span class="c-b">●</span><span>mi-tema</span><small>~/.config/coral/themes</small></div>
+                <div class="cw__rs-row"><span class="c-g">●</span><span>noche-verde</span><small>~/.config/ghostty/themes</small></div>
+                <div class="cw__rs-row"><span class="c-m">●</span><span>atardecer</span><small>~/.warp/themes</small></div>
+                <div class="cw__rs-foot">↩ usar · esc volver al anterior · se guarda en [theme]</div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="preguntas-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="preguntas-h">Preguntas sobre Coral</h2>
+          <p class="muted">Lo que suele preguntarse antes de instalarla.</p>
+          <a class="link" href="/docs/preguntas-frecuentes/">Ver todas las preguntas</a>
+          <img class="faq-icon" src="/favicon.svg" alt="Icono de Coral" width="72" height="72" loading="lazy">
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>¿Cuánto cuesta Coral?</h3><p>Nada. Es gratis y no pide cuenta. Si activas la IA, tu proveedor cobra lo que uses; con Ollama, nada.</p></div>
+          <div class="faq__item wide-only"><h3>¿En qué Mac funciona Coral?</h3><p>En Mac con Apple Silicon y macOS 13 o posterior.</p></div>
+          <div class="faq__item"><h3>¿Por qué macOS avisa al abrirla?</h3><p>Coral aún no está notarizada por Apple. La guía de instalación explica cómo abrirla la primera vez.</p></div>
+          <div class="faq__item"><h3>¿Qué envía Coral a la IA?</h3><p>Solo lo que pides y la carpeta en la que estás, con los secretos ocultos. Sin proveedor configurado no sale nada; con Ollama no sale de tu Mac.</p></div>
+          <div class="faq__item wide-only"><h3>¿Coral toca mi .zshrc?</h3><p>No. La integración con zsh usa su propia carpeta de arranque y nunca edita tus dotfiles.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" style="--hm: 2" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Descarga Coral y ábrela hoy</h2><p class="t-lead">Gratis para Mac con Apple Silicon y macOS 13 o posterior.</p></div>
+        <a class="btn btn--primary" href="https://github.com/handark/coral/releases">Descargar Coral<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Coral</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo coral-logo" href="#top"><img src="/favicon.svg" alt="" width="28" height="28">Coral</a>
+          <p class="footer__lede">Una terminal para macOS hecha en Rust, con bloques, autocompletado e IA opcional.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Funciones</h3><ul><li><a href="#bloques">Bloques</a></li><li><a href="#editor">Editor</a></li><li><a href="#funciones">SSH y paneles</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>A tu manera</h3><ul><li><a href="#ia">IA</a></li><li><a href="#temas">Temas</a></li><li><a href="#faq">Preguntas</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Empezar</h3><ul><li><a href="/docs/instalacion/">Instalación</a></li><li><a href="/docs/primeros-pasos/">Primeros pasos</a></li><li><a href="/docs/atajos/">Atajos</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Referencia</h3><ul><li><a href="/docs/configuracion/">Configuración</a></li><li><a href="/docs/accesibilidad/">Accesibilidad</a></li><li><a href="/docs/licencia/">Licencia</a></li><li><a href="https://github.com/handark/coral">Código en GitHub</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Coral · Software libre bajo GPL-3.0-only · Claude, OpenAI, Gemini y Ollama son marcas de sus dueños; los nombres y logotipos de productos son de sus dueños.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script is:inline type="module" src="/assets/system.js"></script>
+<script is:inline type="module" src="/assets/motion/motion.js"></script>
+<script is:inline type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>
