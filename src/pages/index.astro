@@ -250,7 +250,7 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="/docs/instalacion/"><span>v0.1.0</span><span class="muted">Apple Silicon</span></a>
+        <a class="pill" href="/docs/instalacion/"><span>v0.2.0</span><span class="muted">Apple Silicon</span></a>
         <h1 id="hero-h">La terminal de tu Mac, repensada</h1>
         <p class="hero__lead">Cada comando en su bloque, autocompletado mientras escribes y SSH sin instalar nada en el servidor. Abre en 0,36 s. La IA es opcional y la eliges tú: Claude, OpenAI, Gemini u Ollama en tu propio Mac.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://github.com/handark/coral/releases/latest">Descargar Coral<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/docs/">Leer la documentación</a></div>
@@ -269,13 +269,13 @@
               <div data-ly-steps="1100">
                 <p class="cw__prompt"><span class="p">❯</span><span class="c-mut"># busca los .log de más de 10 MB</span></p>
                 <div class="cw__ai" data-step>
-                  <div class="cw__ai-head"><img src="/assets/icons/claude.svg" data-icon="claude" alt="">Claude Haiku 5.5 · ↩ ejecutar · esc descartar</div>
+                  <div class="cw__ai-head"><img src="/assets/icons/claude.svg" data-icon="claude" alt="">Claude Haiku 5.5 · ↩ ejecutar · esc cerrar</div>
                   <div class="cw__ai-cmd">find . -name <span class="c-y">"*.log"</span> <span class="c-b">-size</span> +10M <span class="c-b">-exec</span> du -h {"{}"} +</div>
                 </div>
                 <div class="cb" data-step><p class="cb__cmd"><span class="p">❯</span>find . -name <span class="c-y">"*.log"</span> -size +10M -exec du -h {"{}"} +</p><pre class="cb__out"> 48M  ./logs/api.log
  22M  ./logs/worker.log
  11M  ./tmp/debug.log</pre><span class="cb__meta ok">✓ 0,2 s</span></div>
-                <p class="cw__foot" data-step>Claude Haiku 5.5 · enviado: tu petición y la carpeta · 0 secretos ocultos · 0,001 $</p>
+                <p class="cw__foot" data-step>Claude Haiku 5.5 · enviado: tu petición, la carpeta y el tipo de proyecto · 0,001 $</p>
               </div>
             </div>
           </div>
@@ -378,7 +378,7 @@ test result: <span class="c-r">FAILED</span>. 41 passed; 1 failed</pre>
           </li>
           <li class="mo-pc__step">
             <h3>Errores en rojo antes de ejecutar</h3>
-            <p>Un comando que no existe o unas comillas sin cerrar salen en rojo antes de pulsar ↩.</p>
+            <p>Un comando que no existe o unas comillas sin cerrar salen en rojo con el motivo. ⌥⇥ corrige el comando mal escrito.</p>
             <figure class="mo-pc__visual mo-pc__visual--lit"><div class="ui ui-coral cw" role="img" aria-label="Coral marca en rojo el comando gti, que no existe, y unas comillas sin cerrar">
               <div class="cw__bar"><span class="cw__dots"><i></i><i></i><i></i></span><span>~/proyectos/tienda</span></div>
               <div class="cw__main"><p class="cw__prompt"><span class="p">❯</span><span class="c-bad">gti</span> status</p><p class="cw__prompt"><span class="p">❯</span><span class="c-g">echo</span> <span class="c-bad">"hola mundo</span><span class="caret"></span></p></div>
@@ -426,7 +426,7 @@ test result: <span class="c-r">FAILED</span>. 41 passed; 1 failed</pre>
       <div class="grid">
         <article class="card card--row span-6">
           <h3>Divide la ventana en paneles</h3>
-          <p>⌘D divide a la derecha y ⇧⌘D hacia abajo. La paleta ⇧⌘P encuentra cualquier acción por su nombre.</p>
+          <p>⌘D divide a la derecha y ⇧⌘D hacia abajo. Arrastra el borde para cambiar el tamaño de cada panel.</p>
           <div class="panel panel--flush"><div class="ui ui-coral cw" role="img" aria-label="Ventana de Coral dividida en tres paneles">
             <div class="cw__bar"><span>3 paneles</span><span class="cw__sp"></span><kbd>⌘D</kbd><kbd>⇧⌘D</kbd></div>
             <div class="panes">
@@ -437,20 +437,20 @@ test result: <span class="c-r">FAILED</span>. 41 passed; 1 failed</pre>
           </div></div>
         </article>
         <article class="card card--row span-6">
-          <h3>Ajusta todo en un archivo</h3>
-          <p>⌘, abre config.toml en tu editor. Si un cambio tiene un error, Coral sigue con el último que funcionaba.</p>
-          <div class="panel panel--flush"><div class="ui ui-coral cw" role="img" aria-label="Archivo config.toml de Coral con las secciones font y window">
+          <h3>Ajusta Coral con ⌘,</h3>
+          <p>Apariencia, editor e IA en la ventana de Ajustes. También puedes editar config.toml a mano.</p>
+          <div class="panel panel--flush"><div class="ui ui-coral cw" role="img" aria-label="Archivo config.toml de Coral con las secciones general, font y window">
             <div class="cw__bar"><span>~/.config/coral/config.toml</span></div>
-            <div class="cw__main"><pre class="toml"><span class="c-m">[font]</span>
+            <div class="cw__main"><pre class="toml"><span class="c-m"><span>[</span>general]</span>
+language = <span class="c-y">"auto"</span>
+
+<span class="c-m"><span>[</span>font]</span>
 family = <span class="c-y">"Menlo"</span>
 size = <span class="c-c">13</span>
 
-<span class="c-m">[window]</span>
+<span class="c-m"><span>[</span>window]</span>
 opacity = <span class="c-c">0.94</span>
-sidebar = <span class="c-c">true</span>
-
-<span class="c-m">[cursor]</span>
-shape = <span class="c-y">"bar"</span></pre></div>
+sidebar = <span class="c-c">true</span></pre></div>
           </div></div>
         </article>
       </div>
@@ -464,7 +464,7 @@ shape = <span class="c-y">"bar"</span></pre></div>
           <h2 id="ia-h">La IA de Coral, con el proveedor que elijas</h2>
           <p class="t-lead">Usa Claude, OpenAI, Gemini o cualquier servidor compatible con tu propia clave, guardada en el Llavero de macOS. O usa Ollama: los modelos corren en tu Mac, gratis y sin que nada salga de él.</p>
           <ul class="facts">
-            <li>Las claves y contraseñas se ocultan antes de enviar</li>
+            <li>Ves el texto exacto antes de enviarlo, y Coral oculta las claves que detecta</li>
             <li>Un límite mensual que tú eliges, 5 $ por defecto</li>
             <li>Escribe # y lo que quieres hacer: recibes el comando para revisar</li>
             <li>Carpetas excluidas y un interruptor para apagarla</li>
@@ -559,7 +559,7 @@ shape = <span class="c-y">"bar"</span></pre></div>
                 <div class="cw__rs-row is-on"><span class="c-b">●</span><span>mi-tema</span><small>~/.config/coral/themes</small></div>
                 <div class="cw__rs-row"><span class="c-g">●</span><span>noche-verde</span><small>~/.config/ghostty/themes</small></div>
                 <div class="cw__rs-row"><span class="c-m">●</span><span>atardecer</span><small>~/.warp/themes</small></div>
-                <div class="cw__rs-foot">↩ usar · esc volver al anterior · se guarda en [theme]</div>
+                <div class="cw__rs-foot">↩ usar · esc volver al anterior · se guarda en config.toml</div>
               </div></div>
             </div>
           </div>
@@ -579,9 +579,9 @@ shape = <span class="c-y">"bar"</span></pre></div>
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>¿Cuánto cuesta Coral?</h3><p>Nada. Es gratis y no pide cuenta. Si activas la IA, tu proveedor cobra lo que uses; con Ollama, nada.</p></div>
-          <div class="faq__item wide-only"><h3>¿En qué Mac funciona Coral?</h3><p>En Mac con Apple Silicon y macOS 13 o posterior.</p></div>
+          <div class="faq__item wide-only"><h3>¿En qué Mac funciona Coral?</h3><p>En Mac con Apple Silicon y macOS 13 o posterior. Está en español y en inglés.</p></div>
           <div class="faq__item"><h3>¿Por qué macOS avisa al abrirla?</h3><p>Coral aún no está notarizada por Apple. La guía de instalación explica cómo abrirla la primera vez.</p></div>
-          <div class="faq__item"><h3>¿Qué envía Coral a la IA?</h3><p>Solo lo que pides y la carpeta en la que estás, con los secretos ocultos. Sin proveedor configurado no sale nada; con Ollama no sale de tu Mac.</p></div>
+          <div class="faq__item"><h3>¿Qué envía Coral a la IA?</h3><p>Tu petición, la carpeta, el tipo de proyecto y tus últimos comandos; al explicar un error, también su salida. Ves el texto antes de enviarlo. Con Ollama no sale de tu Mac.</p></div>
           <div class="faq__item wide-only"><h3>¿Coral toca mi .zshrc?</h3><p>No. La integración con zsh usa su propia carpeta de arranque y nunca edita tus dotfiles.</p></div>
         </div>
       </div>

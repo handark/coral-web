@@ -16,7 +16,7 @@ Pulsa <kbd>⌘⌥T</kbd> para abrir el selector. Al moverte por la lista, la ven
 
 ## Claro de día, oscuro de noche
 
-Pon un tema claro y otro oscuro y Coral seguirá el modo de macOS:
+En la [configuración](/docs/configuracion/), pon un tema claro y otro oscuro y Coral seguirá el modo de macOS:
 
 ```toml
 [theme]

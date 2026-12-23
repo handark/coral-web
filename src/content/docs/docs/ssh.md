@@ -15,4 +15,4 @@ Coral envía su integración por la misma conexión y la descomprime en una carp
 
 ## Desactivarlo
 
-Si prefieres un `ssh` normal, pon `ssh_integration = false` en la sección `[terminal]` de la [configuración](/docs/configuracion/).
+Si prefieres un `ssh` normal, apaga **También por ssh** en **Ajustes → Editor y terminal**, o pon `ssh_integration = false` en la sección `[terminal]` de la [configuración](/docs/configuracion/).

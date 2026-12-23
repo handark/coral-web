@@ -1,12 +1,22 @@
 ---
 title: Configuración
-description: Todas las opciones de config.toml, con sus valores por defecto.
+description: La ventana de Ajustes y todas las opciones de config.toml, con sus valores por defecto.
 ---
 
-La configuración está en `~/.config/coral/config.toml`. Pulsa <kbd>⌘,</kbd> para abrirla en una pestaña con tu editor.
+Pulsa <kbd>⌘,</kbd> para abrir **Ajustes**. Tiene tres secciones: **Apariencia**, **Editor y terminal** e **IA**. Los cambios se aplican al momento.
+
+## El archivo config.toml
+
+Los ajustes se guardan en `~/.config/coral/config.toml`, que también puedes editar a mano. **Abrir config.toml**, en la ventana de Ajustes o en la paleta (<kbd>⇧⌘P</kbd>), lo abre en una pestaña con tu editor.
 
 - Todas las claves son opcionales: lo que no pongas usa el valor por defecto.
-- Coral recarga el archivo al guardarlo. Si tiene un error, sigue con la última configuración válida.
+- Coral recarga el archivo al guardarlo. Si tiene un error, te dice en qué línea y sigue con la última configuración válida.
+
+## `[general]`
+
+| Clave | Por defecto | Notas |
+|---|---|---|
+| `language` | `"auto"` | `"auto"` sigue el idioma del Mac; `"es"` o `"en"` lo fijan |
 
 ## `[font]`
 
@@ -24,6 +34,7 @@ La configuración está en `~/.config/coral/config.toml`. Pulsa <kbd>⌘,</kbd> 
 | `blur` | `true` | Desenfoca lo que hay detrás |
 | `padding` | `12` | Entre 0 y 80 puntos |
 | `sidebar` | `true` | La barra lateral de pestañas |
+| `recent_folders` | `true` | Las últimas carpetas en cada pestaña nueva |
 
 ## `[cursor]`
 
@@ -38,10 +49,9 @@ La configuración está en `~/.config/coral/config.toml`. Pulsa <kbd>⌘,</kbd> 
 |---|---|---|
 | `scrollback` | `10000` | Líneas guardadas, hasta 1 000 000 |
 | `shell` | `""` | Vacío usa `$SHELL` y, si no hay, `/bin/zsh` |
-| `scroll_on_output` | `false` | Bajar al final cuando llega salida |
 | `copy_on_select` | `false` | Copiar al seleccionar |
 | `option_as_meta` | `false` | Déjalo en `false` con teclado español: necesitas ⌥ para @ # \| [ ] { } \\ ~ |
-| `shell_integration` | `true` | Bloques y carpeta actual |
+| `shell_integration` | `true` | Bloques y carpeta actual, con zsh |
 | `editor` | `true` | El [editor de comandos](/docs/editor/) |
 | `ssh_integration` | `true` | Bloques y editor por [SSH](/docs/ssh/) |
 
@@ -55,7 +65,8 @@ La configuración está en `~/.config/coral/config.toml`. Pulsa <kbd>⌘,</kbd> 
 | `fast_model` | `""` | Comandos rápidos. Vacío: el habitual del proveedor (Ollama: el primero instalado) |
 | `smart_model` | `""` | Explicar errores. Vacío: el habitual del proveedor |
 | `monthly_limit_usd` | `5.0` | Límite de gasto al mes |
-| `excluded_dirs` | `[]` | Carpetas que nunca se envían |
+| `confirm_send` | `true` | Enseña lo que se envía antes de cada pregunta |
+| `excluded_dirs` | `[]` | Carpetas en las que Coral no llama a la IA |
 | `project_card` | `true` | Tarjeta al entrar en un proyecto |
 
 Más detalles en [IA: elige tu proveedor](/docs/ia/).
@@ -71,6 +82,9 @@ Más detalles en [IA: elige tu proveedor](/docs/ia/).
 ## Ejemplo completo
 
 ```toml
+[general]
+language = "es"
+
 [font]
 family = "JetBrains Mono"
 size = 14

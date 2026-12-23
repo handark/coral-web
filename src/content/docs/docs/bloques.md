@@ -12,6 +12,10 @@ Cuando un comando falla, el bloque muestra una tarjeta con el código de salida,
 - **Repetir**
 - **✦ Explicar**, si tienes la [IA](/docs/ia/) activada
 
+## Menú contextual
+
+Haz clic derecho sobre un comando para copiar su salida, copiar el comando, repetirlo o buscar solo en él. Si falló, también puedes pedir que la IA lo explique.
+
 ## Moverte entre bloques
 
 | Acción | Atajo |
@@ -20,18 +24,19 @@ Cuando un comando falla, el bloque muestra una tarjeta con el código de salida,
 | Ir al último error | <kbd>⇧⌘E</kbd> |
 | Copiar la salida del bloque | <kbd>⇧⌘C</kbd> |
 | Copiar el comando del bloque | <kbd>⌥⌘C</kbd> |
+| Repetir el comando | <kbd>⌥⌘R</kbd> |
 | Explicar el último error con IA | <kbd>⌥⌘E</kbd> |
 | Principio / final | <kbd>⌘Home</kbd> / <kbd>⌘End</kbd> |
 | Página arriba / abajo | <kbd>⇧PgUp</kbd> / <kbd>⇧PgDn</kbd> |
 
 ## Buscar
 
-<kbd>⌘F</kbd> busca en la salida. <kbd>⌘G</kbd> y <kbd>⇧⌘G</kbd> van al resultado siguiente y anterior.
+<kbd>⌘F</kbd> busca en la salida. <kbd>↩</kbd> o <kbd>⌘G</kbd> van al resultado siguiente; <kbd>⇧↩</kbd> o <kbd>⇧⌘G</kbd>, al anterior. <kbd>⌥C</kbd> distingue mayúsculas y <kbd>esc</kbd> cierra la búsqueda.
 
 ## Programas a pantalla completa
 
 vim, htop, less y otros programas que ocupan toda la pantalla funcionan como siempre, y reciben los clics y la rueda del ratón. Mantén <kbd>⇧</kbd> al hacer clic para seleccionar texto en Coral en lugar de enviar el clic al programa.
 
 :::tip
-Los bloques dependen de la integración con el shell (`shell_integration = true` en la [configuración](/docs/configuracion/)), activada por defecto.
+Los bloques dependen de la integración con el shell (`shell_integration = true` en la [configuración](/docs/configuracion/)), activada por defecto. En tu Mac funciona con zsh; por [SSH](/docs/ssh/), con zsh y bash.
 :::

@@ -31,12 +31,18 @@ Si la IA está apagada, Coral también puede proponer el siguiente comando a par
 
 ## Errores antes de ejecutar
 
-El editor colorea comandos, opciones, cadenas, variables y redirecciones. Marca en rojo un comando que no existe o unas comillas sin cerrar, para que lo veas antes de pulsar <kbd>↩</kbd>.
+El editor colorea comandos, opciones, cadenas, variables y redirecciones. Marca en rojo un comando que no existe o unas comillas sin cerrar, para que lo veas antes de pulsar <kbd>↩</kbd>, y explica debajo qué falla.
+
+Si el comando parece mal escrito, Coral propone el correcto: <kbd>⌥⇥</kbd> lo cambia.
 
 ## Varias líneas
 
-Si el comando está incompleto (unas comillas abiertas, una tubería al final), <kbd>↩</kbd> añade una línea en lugar de ejecutarlo.
+Si el comando está incompleto (unas comillas abiertas, una tubería al final), <kbd>↩</kbd> añade una línea en lugar de ejecutarlo. Con <kbd>⇧↩</kbd> la añades cuando quieras.
 
 ## Desactivarlo
 
-Pon `editor = false` en la sección `[terminal]` de la [configuración](/docs/configuracion/) para escribir directamente en el shell.
+Apaga **Editor de Coral** en **Ajustes → Editor y terminal** (o pon `editor = false` en la sección `[terminal]` de la [configuración](/docs/configuracion/)) para escribir directamente en el shell.
+
+:::note
+En tu Mac, el editor funciona con zsh. Por [SSH](/docs/ssh/), con zsh y bash.
+:::

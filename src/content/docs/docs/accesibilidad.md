@@ -5,7 +5,7 @@ description: VoiceOver, contraste alto y tamaño de letra en Coral.
 
 ## VoiceOver
 
-VoiceOver lee como valor del terminal lo que hay en pantalla, así que puedes recorrer la salida con el lector de pantalla de macOS.
+VoiceOver lee como valor del terminal lo que hay en pantalla, así que puedes recorrer la salida con el lector de pantalla de macOS. Los botones, menús y paneles de Coral también tienen nombre para VoiceOver.
 
 ## Contraste alto
 
@@ -15,8 +15,8 @@ Los temas de serie están comprobados para que el texto, los colores ANSI y los 
 
 ## Tamaño de letra
 
-<kbd>⌘=</kbd> agranda, <kbd>⌘-</kbd> reduce y <kbd>⌘0</kbd> vuelve al tamaño de la configuración. Para fijarlo, cambia `size` en `[font]` (entre 6 y 72) y `line_height` si quieres más aire entre líneas.
+<kbd>⌘=</kbd> agranda, <kbd>⌘-</kbd> reduce y <kbd>⌘0</kbd> vuelve al tamaño de la configuración. Para fijarlo, abre **Ajustes → Apariencia** (<kbd>⌘,</kbd>) y cambia el tamaño del texto (entre 6 y 72) o la altura de línea.
 
 ## Teclado
 
-Todo en Coral tiene atajo: consulta [Atajos de teclado](/docs/atajos/) o abre la paleta con <kbd>⇧⌘P</kbd> para encontrar cualquier acción por su nombre.
+Pulsa <kbd>⌘/</kbd> para ver los atajos dentro de Coral, consulta [Atajos de teclado](/docs/atajos/) o abre la paleta con <kbd>⇧⌘P</kbd> para encontrar cualquier acción por su nombre.
